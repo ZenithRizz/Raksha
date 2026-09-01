@@ -29,4 +29,4 @@ Open `http://localhost:3000`.
 npm run build
 ```
 
-AI-assisted development is disclosed for this hackathon build. See [SECURITY.md](SECURITY.md) for the privacy architecture and threat model.
+See [SECURITY.md](SECURITY.md) for the privacy architecture and threat model.
