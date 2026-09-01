@@ -7,13 +7,8 @@
   <img src="https://img.shields.io/badge/Auth-Google-4285F4?style=for-the-badge&logo=google" alt="Google" />
 </div>
 
-# Raksha Safety Dashboard
-
-A calm, zero-permission scam coach for Indian families. Check suspicious content, get guided help during a call, practice in the Scam Dojo, and recover quickly if money has already moved.
-
-## Open in Vercel
-
-[Deploy to Vercel](https://vercel.com/new)
+# Raksha 
+Raksha is a privacy-first AI safety companion that protects elderly users from phone- and message-based scams by instantly checking suspicious texts, calls, and messages without ever accessing personal data. It combines real-time scam detection, live-call guidance, and gamified training to help seniors and families recognise and avoid fraud before it happens.
 
 ## Live Demo
 
