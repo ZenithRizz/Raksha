@@ -415,12 +415,12 @@ function HomeView({ setView, name }: { setView: (view: View) => void; name: stri
           <b aria-hidden="true">→</b>
         </button>
       </div>
-      <div className="section-heading"><span>YOUR SAFETY CIRCLE</span><button onClick={() => setView("family")}>See family →</button></div>
-      <div className="family-strip">
+      <div className="section-heading"><span>YOUR SAFETY CIRCLE</span><button type="button" onClick={() => setView("family")}>See family →</button></div>
+      <button type="button" className="family-strip family-strip-button" onClick={() => setView("family")} aria-label="Open your safety circle">
         <div className="family-avatars"><span className="avatar arjun" aria-hidden="true">A</span><span className="avatar me" aria-hidden="true">S</span><span className="add" aria-hidden="true">+</span></div>
         <span><strong>Arjun is connected</strong><small>He sees only alerts you choose to share.</small></span>
         <span className="connected">● Connected</span>
-      </div>
+      </button>
     </section>
   );
 }
