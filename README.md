@@ -36,8 +36,4 @@ Open `http://localhost:3000`. (The service worker only registers in production b
 npm run build
 ```
 
-## Security
-
-The `/api/analyze` endpoint runs server-side only, requires a valid Supabase session when Supabase is configured, and is rate-limited per IP. See [SECURITY.md](SECURITY.md) for the privacy architecture and threat model.
-
-AI-assisted development is disclosed for this hackathon build.
+ See [SECURITY.md](SECURITY.md) for the privacy architecture and threat model.
