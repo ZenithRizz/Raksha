@@ -5,10 +5,22 @@ Raksha is designed as a zero-permission scam coach. The current demo is client-f
 ## Data principles
 
 - Analysis happens only after an explicit user action.
+- The suspicious content a user submits is never stored. Only outcome metadata (event type, input type, severity, score) is written, and only with the user's opt-in consent.
+- Stored usage metadata is deleted automatically after 24 hours by a scheduled database job (`pg_cron`), and users can delete it immediately from their profile.
 - Family alerts contain event type, timestamp, and a short verdict summary. They never contain raw messages, screenshots, or recordings.
-- Production submissions are intended to be deleted within 24 hours by default; the demo does not persist user submissions.
+- A family invite stores only the contact the user typed (email or phone), an optional relationship label, and a random token, all under row-level security scoped to the inviting user.
+- The invite link is created and delivered by the server-side `/api/invite` route (signed-in users only, rate-limited). When email/SMS delivery is configured, the recipient's contact and the one-time link are shared with the delivery channel (Brevo for email; a self-hosted or hosted open-source Android SMS gateway for SMS) solely to deliver the invite; if nothing is configured, no message is sent and the user copies the link manually.
 - No advertising SDKs or third-party analytics are included.
 - The product is advisory. A green result is never a guarantee of safety.
+
+## Application security controls
+
+- `/api/analyze` runs server-side only; the OpenRouter key is never exposed to the browser.
+- When Supabase is configured, `/api/analyze` requires a valid Supabase access token.
+- `/api/analyze` is rate-limited per IP (best-effort, per instance).
+- The LLM layer can only raise the severity produced by the deterministic rule engine; it can never lower it. Submitted content is passed to the model strictly as data to classify.
+- Response headers set a strict Content-Security-Policy, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and a `Permissions-Policy` that denies camera, microphone, and geolocation.
+- Row-level security restricts every `profiles` and `usage_events` row to its owner.
 
 ## Threat model
 
@@ -18,7 +30,8 @@ Raksha is designed as a zero-permission scam coach. The current demo is client-f
 | Verdict integrity | Prompt injection in submitted scam text | Treat submitted content as data; deterministic red-flag floor and structured output |
 | Guardian privacy | Guardian gaining message visibility | Share event metadata only; transparency screen and unlink control |
 | Recovery details | Sensitive incident data retained too long | Draft-only retention while checklist is active; explicit keep action for summaries |
-| API credentials | Client-side key leakage | LLM calls must remain server-side in the production FastAPI integration |
+| API credentials | Client-side key leakage | LLM calls run only in the server-side Next.js route handler; the key is never sent to the browser |
+| Analyze endpoint abuse | Anonymous quota drain / spam | Supabase session required, per-IP rate limiting |
 
 ## Scope boundary
 

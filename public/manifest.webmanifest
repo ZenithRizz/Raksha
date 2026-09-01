@@ -1,0 +1,15 @@
+{
+  "name": "Raksha · Your calm in the chaos",
+  "short_name": "Raksha",
+  "description": "A private, zero-permission scam coach for every family.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#155e56",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

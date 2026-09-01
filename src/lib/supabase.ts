@@ -12,4 +12,5 @@ export type Profile = {
   age: number | null;
   storage_consent: boolean;
   onboarding_complete: boolean;
+  avatar_url: string | null;
 };
