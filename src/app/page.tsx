@@ -8,6 +8,7 @@ import { detectContact, type ParsedContact } from "@/lib/contact";
 import { useAuthProfile } from "@/lib/useAuthProfile";
 import { DOJO_LEVELS } from "@/lib/dojo";
 import { DeepfakeLab } from "./DeepfakeLab";
+import { PhoneMock } from "./PhoneMock";
 import { buildAlertText, shareNotice, shareWithFamily, type AlertContext } from "@/lib/share";
 
 type View = "home" | "check" | "call" | "dojo" | "recover" | "family";
@@ -601,7 +602,7 @@ function Dojo({ onBack }: { onBack: () => void }) {
         <div className="game-card">
           <div className="game-meta"><span>{active.kind}</span><b>QUESTION {question + 1} / {active.questions.length}</b></div>
           <h2>{active.title}</h2>
-          <div className="scenario-message">{current.content}</div>
+          <PhoneMock key={`${level}-${question}`} question={current} revealed={answer !== null} />
           {answer === null ? (
             <div className="guess-actions">
               <button onClick={() => choose(true)}>This is a scam</button>
@@ -616,7 +617,7 @@ function Dojo({ onBack }: { onBack: () => void }) {
                   ? level === levels.length - 1
                     ? "Finish Dojo"
                     : "Unlock next level"
-                  : "Next message"} →
+                  : (active.questions[0]?.email ? "Next email" : "Next message")} →
               </button>
             </div>
           )}
