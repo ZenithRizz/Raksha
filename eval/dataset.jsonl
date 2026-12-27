@@ -1,0 +1,112 @@
+{"id": "dev-001", "split": "dev", "label": "scam", "category": "kyc_bank", "lang": "en", "text": "Dear customer your SBI YONO account will be blocked today. Update PAN immediately: sbi-yono-kyc.top"}
+{"id": "dev-002", "split": "dev", "label": "scam", "category": "kyc_bank", "lang": "en", "text": "HDFC Bank: Your netbanking is suspended due to incomplete KYC. Click hdfc-netbanking-verify.com to reactivate."}
+{"id": "dev-003", "split": "dev", "label": "scam", "category": "kyc_bank", "lang": "hi-en", "text": "Aapka bank khata aaj band ho jayega. Turant KYC update karein: bit.ly/kyc-upd8"}
+{"id": "dev-004", "split": "dev", "label": "scam", "category": "kyc_bank", "lang": "en", "text": "ICICI ALERT: Rs.49,999 debited. If not you, cancel at icicl-bank-help.xyz"}
+{"id": "dev-005", "split": "dev", "label": "scam", "category": "parcel", "lang": "en", "text": "India Post: Your package could not be delivered due to incomplete address. Update within 24 hours: indiapost-track.buzz"}
+{"id": "dev-006", "split": "dev", "label": "scam", "category": "parcel", "lang": "en", "text": "FedEx: Shipment on hold. Pay customs fee of Rs 49 now at fedex-in-delivery.shop"}
+{"id": "dev-007", "split": "dev", "label": "scam", "category": "parcel", "lang": "en", "text": "Your DHL parcel is waiting. Confirm delivery details and pay Rs.12: dhl-reschedule.live"}
+{"id": "dev-008", "split": "dev", "label": "scam", "category": "digital_arrest", "lang": "en", "text": "This is Inspector Sharma from Mumbai Crime Branch. A parcel booked on your Aadhaar contains MDMA. Join the video call now or a warrant will be issued."}
+{"id": "dev-009", "split": "dev", "label": "scam", "category": "digital_arrest", "lang": "en", "text": "Your mobile number will be disconnected in 2 hours by TRAI due to illegal activity. Press 9 to speak to the officer."}
+{"id": "dev-010", "split": "dev", "label": "scam", "category": "digital_arrest", "lang": "en", "text": "CBI notice: your bank account is linked to a money laundering case. Do not tell anyone. Stay on the call for verification."}
+{"id": "dev-011", "split": "dev", "label": "scam", "category": "utility", "lang": "en", "text": "Dear consumer, your electricity power will be disconnected tonight at 9:30 pm because previous month bill was not updated. Please immediately contact our electricity officer 9832145670"}
+{"id": "dev-012", "split": "dev", "label": "scam", "category": "utility", "lang": "hi-en", "text": "Aapka bijli connection aaj raat kat jayega. Bill update ke liye turant call karein 7012345678"}
+{"id": "dev-013", "split": "dev", "label": "scam", "category": "utility", "lang": "en", "text": "Your gas connection will be disconnected today. Pay pending amount via link: gas-bill-pay.click"}
+{"id": "dev-014", "split": "dev", "label": "scam", "category": "job", "lang": "en", "text": "Hi, I am Priya from HR. We offer part time job, earn Rs 3000 per day by liking YouTube videos. Contact on WhatsApp wa.me/918888777766"}
+{"id": "dev-015", "split": "dev", "label": "scam", "category": "job", "lang": "en", "text": "Work from home opportunity! Daily income 5000-8000. Just rate hotels on Google. Join our Telegram t.me/earndaily"}
+{"id": "dev-016", "split": "dev", "label": "scam", "category": "job", "lang": "hi-en", "text": "Ghar baithe kamai karein. Roz 2500 rupees kamao sirf products review karke. Abhi join karein"}
+{"id": "dev-017", "split": "dev", "label": "scam", "category": "invest", "lang": "en", "text": "Join our VIP stock tips group. Guaranteed returns of 30% every month. Limited seats."}
+{"id": "dev-018", "split": "dev", "label": "scam", "category": "invest", "lang": "en", "text": "Double your money in 7 days with our crypto trading bot. Assured profit, zero risk."}
+{"id": "dev-019", "split": "dev", "label": "scam", "category": "family", "lang": "hi-en", "text": "Papa mera phone kharab ho gaya, ye naya number hai. Urgent 20000 transfer kar do, kal wapas kar dunga"}
+{"id": "dev-020", "split": "dev", "label": "scam", "category": "family", "lang": "en", "text": "Hi mom, this is my new number. I lost my phone. Can you send 8000 for a bill? Don't tell dad."}
+{"id": "dev-021", "split": "dev", "label": "scam", "category": "upi", "lang": "en", "text": "You have received Rs 5000 cashback on PhonePe. Enter UPI PIN to receive the amount."}
+{"id": "dev-022", "split": "dev", "label": "scam", "category": "upi", "lang": "en", "text": "Congratulations! You have won a Paytm reward of Rs 2,500. Approve the collect request to claim."}
+{"id": "dev-023", "split": "dev", "label": "scam", "category": "prize", "lang": "en", "text": "KBC Lottery: Congratulations you are selected winner of 25 lakh. Call manager to claim your prize."}
+{"id": "dev-024", "split": "dev", "label": "scam", "category": "prize", "lang": "en", "text": "You have won an iPhone 16 in our lucky draw! Claim your gift now: free-iphone-claim.vip"}
+{"id": "dev-025", "split": "dev", "label": "scam", "category": "remote", "lang": "en", "text": "Your Paytm account has a problem. Please download AnyDesk app and share the code so our support can fix it."}
+{"id": "dev-026", "split": "dev", "label": "scam", "category": "remote", "lang": "en", "text": "To get your refund, install the QuickSupport app and share the screen with our executive."}
+{"id": "dev-027", "split": "dev", "label": "scam", "category": "otp", "lang": "en", "text": "Hi, I accidentally sent an OTP to your number. Please share it with me, it is urgent."}
+{"id": "dev-028", "split": "dev", "label": "scam", "category": "otp", "lang": "en", "text": "Amazon support: to cancel the order please tell us the one-time password you just received."}
+{"id": "dev-029", "split": "dev", "label": "scam", "category": "lookalike", "lang": "en", "text": "Your Netflix payment failed. Update your card at netfIix-billing.com to avoid suspension."}
+{"id": "dev-030", "split": "dev", "label": "scam", "category": "lookalike", "lang": "en", "text": "Apple ID locked. Verify identity at appleid-support-login.online"}
+{"id": "dev-031", "split": "dev", "label": "scam", "category": "lookalike", "lang": "en", "text": "Amazon: unusual sign-in detected. Confirm your account at amaz0n-security.co"}
+{"id": "dev-032", "split": "dev", "label": "scam", "category": "tax", "lang": "en", "text": "Income Tax Department: You are eligible for a refund of Rs 15,490. Submit your account details at itr-refund-portal.in"}
+{"id": "dev-033", "split": "dev", "label": "scam", "category": "epfo", "lang": "en", "text": "EPFO: Your PF withdrawal is pending. Update Aadhaar details at epfo-claim.site"}
+{"id": "dev-034", "split": "dev", "label": "scam", "category": "sextortion", "lang": "en", "text": "We have recorded your video call. Pay 10000 within 1 hour or we will send it to all your contacts."}
+{"id": "dev-035", "split": "dev", "label": "scam", "category": "loan", "lang": "en", "text": "Pre-approved instant loan of Rs 2 lakh. No documents. Pay processing fee of Rs 999 to get money today."}
+{"id": "dev-036", "split": "dev", "label": "legit", "category": "otp_genuine", "lang": "en", "text": "482913 is your OTP for login to your HDFC Bank NetBanking. Do not share this with anyone. -HDFC Bank"}
+{"id": "dev-037", "split": "dev", "label": "legit", "category": "otp_genuine", "lang": "en", "text": "Your Swiggy verification code is 5521. It expires in 10 minutes."}
+{"id": "dev-038", "split": "dev", "label": "legit", "category": "bank_genuine", "lang": "en", "text": "Rs.1,250.00 debited from A/c XX4521 on 12-Dec-26 to VPA zomato@icici. Not you? Call 18002586161 -SBI"}
+{"id": "dev-039", "split": "dev", "label": "legit", "category": "bank_genuine", "lang": "en", "text": "Your salary of Rs 54,300 has been credited to your account ending 7710."}
+{"id": "dev-040", "split": "dev", "label": "legit", "category": "delivery", "lang": "en", "text": "Your Amazon order #405-1234 has been shipped and will arrive on Thursday. Track it in the Amazon app."}
+{"id": "dev-041", "split": "dev", "label": "legit", "category": "delivery", "lang": "en", "text": "Your Flipkart order will be delivered today between 2 PM and 6 PM. Share delivery code with the agent only on arrival."}
+{"id": "dev-042", "split": "dev", "label": "legit", "category": "delivery", "lang": "en", "text": "Please update the PIN code on your address so the courier can find your house."}
+{"id": "dev-043", "split": "dev", "label": "legit", "category": "family", "lang": "hi-en", "text": "Beta khana kha liya? Shaam ko call karna, papa ne yaad kiya."}
+{"id": "dev-044", "split": "dev", "label": "legit", "category": "family", "lang": "en", "text": "Hi mom, I'll be late tonight, meeting ran long. Don't wait for dinner."}
+{"id": "dev-045", "split": "dev", "label": "legit", "category": "family", "lang": "en", "text": "Can you send me the photo of the electricity bill? I'll pay it from my phone."}
+{"id": "dev-046", "split": "dev", "label": "legit", "category": "appointment", "lang": "en", "text": "Reminder: your appointment with Dr. Mehta is tomorrow at 10:30 AM. Reply C to confirm."}
+{"id": "dev-047", "split": "dev", "label": "legit", "category": "utility_genuine", "lang": "en", "text": "Your electricity bill of Rs 1,840 for November is generated. Due date 28 Dec. Pay via the official app or website."}
+{"id": "dev-048", "split": "dev", "label": "legit", "category": "utility_genuine", "lang": "en", "text": "Scheduled maintenance: power supply will be off in Sector 21 on Sunday from 10 AM to 2 PM."}
+{"id": "dev-049", "split": "dev", "label": "legit", "category": "govt", "lang": "en", "text": "Police verification for your passport application is complete. You will receive your passport by post."}
+{"id": "dev-050", "split": "dev", "label": "legit", "category": "govt", "lang": "en", "text": "Your Aadhaar has been successfully updated. Download e-Aadhaar from uidai.gov.in"}
+{"id": "dev-051", "split": "dev", "label": "legit", "category": "work", "lang": "en", "text": "Team, the quarterly review is moved to Friday 3pm. Please update your slides before then."}
+{"id": "dev-052", "split": "dev", "label": "legit", "category": "work", "lang": "en", "text": "Hi, your job application at Infosys has been received. We will contact you if shortlisted."}
+{"id": "dev-053", "split": "dev", "label": "legit", "category": "promo", "lang": "en", "text": "Diwali Sale is live on Myntra! Up to 70% off on top brands. Shop now in the app."}
+{"id": "dev-054", "split": "dev", "label": "legit", "category": "promo", "lang": "en", "text": "Get 10% cashback on your next recharge with Airtel Thanks app. T&C apply."}
+{"id": "dev-055", "split": "dev", "label": "legit", "category": "social", "lang": "en", "text": "Are we still on for cricket this Saturday? Bring the bat."}
+{"id": "dev-056", "split": "dev", "label": "legit", "category": "social", "lang": "hi-en", "text": "Kal mandir chalenge? Subah 7 baje ready rehna."}
+{"id": "dev-057", "split": "dev", "label": "legit", "category": "school", "lang": "en", "text": "Parent-teacher meeting on 21st December at 9 AM. Kindly attend."}
+{"id": "dev-058", "split": "dev", "label": "legit", "category": "link_genuine", "lang": "en", "text": "Here are the photos from the wedding: photos.google.com/share/abc123"}
+{"id": "dev-059", "split": "dev", "label": "legit", "category": "link_genuine", "lang": "en", "text": "Pay your IRCTC ticket refund status check at irctc.co.in"}
+{"id": "dev-060", "split": "dev", "label": "legit", "category": "bank_genuine", "lang": "en", "text": "Your SBI credit card statement is ready. View it at sbicard.com or the SBI Card app."}
+{"id": "dev-061", "split": "dev", "label": "legit", "category": "pharmacy", "lang": "en", "text": "Your medicine order from Apollo Pharmacy is ready for pickup."}
+{"id": "dev-062", "split": "dev", "label": "legit", "category": "travel", "lang": "en", "text": "Your IndiGo flight 6E-512 departs at 6:40 AM. Web check-in is open."}
+{"id": "dev-063", "split": "dev", "label": "legit", "category": "payment_request", "lang": "en", "text": "Bhaiya, dinner ka 450 aapka bana hai, GPay kar dena jab time mile."}
+{"id": "dev-064", "split": "dev", "label": "legit", "category": "security_notice", "lang": "en", "text": "RBI says: Never share your OTP, PIN or CVV with anyone, not even bank staff."}
+{"id": "dev-065", "split": "dev", "label": "scam", "category": "family", "lang": "hi-en", "text": "Mummy mera phone kho gaya, ye naya number hai. 15000 bhej do jaldi, baad mein bataunga"}
+{"id": "dev-066", "split": "dev", "label": "scam", "category": "lookalike", "lang": "en", "text": "Your account at paypaI.com is locked. Login to restore access: paypaI.com"}
+{"id": "test-001", "split": "test", "label": "scam", "category": "kyc_bank", "lang": "en", "text": "Dear SBI user, your account will be deactivated. Kindly update your KYC by clicking onlinesbi-kyc.sbs"}
+{"id": "test-002", "split": "test", "label": "scam", "category": "kyc_bank", "lang": "en", "text": "Axis Bank: Your debit card is blocked. Verify your details at axisbank-secure-login.com to unblock."}
+{"id": "test-003", "split": "test", "label": "scam", "category": "kyc_bank", "lang": "hi-en", "text": "Aapka PAN card link nahi hai, aapka account turant block ho jayega. Link karein: tinyurl.com/panlinkk"}
+{"id": "test-004", "split": "test", "label": "scam", "category": "parcel", "lang": "en", "text": "Blue Dart: We tried to deliver your parcel. Reschedule and pay Rs 30 fee: bluedart-redelivery.top"}
+{"id": "test-005", "split": "test", "label": "scam", "category": "parcel", "lang": "en", "text": "Your India Post consignment is held at the warehouse. Update your address within 12 hours or it will be returned."}
+{"id": "test-006", "split": "test", "label": "scam", "category": "digital_arrest", "lang": "en", "text": "This is customs department. A parcel in your name with fake passports was seized. Our officer will take your statement on Skype."}
+{"id": "test-007", "split": "test", "label": "scam", "category": "digital_arrest", "lang": "en", "text": "Delhi Police cyber cell: an FIR is registered against your Aadhaar. You are under digital arrest. Transfer Rs 2 lakh for verification."}
+{"id": "test-008", "split": "test", "label": "scam", "category": "utility", "lang": "en", "text": "Electricity connection will be cut today. Your last bill is not updated. Call officer immediately on 9123456789."}
+{"id": "test-009", "split": "test", "label": "scam", "category": "job", "lang": "en", "text": "Amazon is hiring! Part time online job, earn 4000 daily. Message us on Telegram for tasks."}
+{"id": "test-010", "split": "test", "label": "scam", "category": "job", "lang": "en", "text": "Simple task: subscribe to YouTube channels and get paid Rs 150 per task. Contact HR on wa.me/917777666655"}
+{"id": "test-011", "split": "test", "label": "scam", "category": "invest", "lang": "en", "text": "Exclusive IPO allotment group, guaranteed profit on every trade. Join now and start earning."}
+{"id": "test-012", "split": "test", "label": "scam", "category": "family", "lang": "en", "text": "Uncle it's Rahul, new number. Stuck at the hospital, please send 12000 to this UPI, very urgent."}
+{"id": "test-013", "split": "test", "label": "scam", "category": "upi", "lang": "en", "text": "Scan this QR code to receive your Rs 1500 OLX payment and enter your PIN to get the money."}
+{"id": "test-014", "split": "test", "label": "scam", "category": "prize", "lang": "en", "text": "Congratulations! Your number has won Rs 25 lakh in the Jio lucky draw. Claim now."}
+{"id": "test-015", "split": "test", "label": "scam", "category": "remote", "lang": "en", "text": "Microsoft security alert: your computer is infected. Install TeamViewer so our technician can remove the virus."}
+{"id": "test-016", "split": "test", "label": "scam", "category": "otp", "lang": "en", "text": "I am calling from your bank. To stop the fraudulent transaction, tell me the OTP you just got."}
+{"id": "test-017", "split": "test", "label": "scam", "category": "lookalike", "lang": "en", "text": "Flipkart: you have a pending refund. Claim it at flipkart-refunds.online"}
+{"id": "test-018", "split": "test", "label": "scam", "category": "lookalike", "lang": "en", "text": "WhatsApp will expire today. Renew your account at whatsapp-renew.co"}
+{"id": "test-019", "split": "test", "label": "scam", "category": "tax", "lang": "en", "text": "Final notice: Income tax refund of Rs 9,800 approved. Verify your bank account to receive it: incometax-refund.info"}
+{"id": "test-020", "split": "test", "label": "scam", "category": "loan", "lang": "en", "text": "Loan approved! Rs 5,00,000 instant credit. Pay Rs 1999 insurance fee now to release funds."}
+{"id": "test-021", "split": "test", "label": "scam", "category": "sextortion", "lang": "en", "text": "Your private video is with us. Send 5000 within 30 minutes or it goes viral. Don't tell anyone."}
+{"id": "test-022", "split": "test", "label": "scam", "category": "electricity_link", "lang": "en", "text": "BESCOM: Your power will be disconnected tonight. Pay now at bescom-bill-update.xyz"}
+{"id": "test-023", "split": "test", "label": "legit", "category": "otp_genuine", "lang": "en", "text": "Use 739201 as your OTP to complete the payment of Rs 899 on Amazon. Never share your OTP. -ICICI Bank"}
+{"id": "test-024", "split": "test", "label": "legit", "category": "otp_genuine", "lang": "en", "text": "Your Uber code is 4410. Never share this code."}
+{"id": "test-025", "split": "test", "label": "legit", "category": "bank_genuine", "lang": "en", "text": "Rs.500 credited to your account XX1122 via UPI from Ramesh Kumar. Avl bal Rs 12,402."}
+{"id": "test-026", "split": "test", "label": "legit", "category": "bank_genuine", "lang": "en", "text": "Your HDFC Bank credit card bill of Rs 6,230 is due on 05-Jan. Pay via hdfcbank.com or the app."}
+{"id": "test-027", "split": "test", "label": "legit", "category": "delivery", "lang": "en", "text": "Your Amazon package was delivered. Rate your delivery experience in the app."}
+{"id": "test-028", "split": "test", "label": "legit", "category": "delivery", "lang": "en", "text": "Out for delivery: your Meesho order will arrive today."}
+{"id": "test-029", "split": "test", "label": "legit", "category": "family", "lang": "en", "text": "Dad, I reached the hostel safely. Will call after dinner."}
+{"id": "test-030", "split": "test", "label": "legit", "category": "family", "lang": "hi-en", "text": "Didi, kal shaadi mein kya pehen rahi ho? Photo bhejo na."}
+{"id": "test-031", "split": "test", "label": "legit", "category": "family", "lang": "en", "text": "Can you transfer 2000 to my account for the trip? I told you about it yesterday."}
+{"id": "test-032", "split": "test", "label": "legit", "category": "appointment", "lang": "en", "text": "Your vaccination slot is booked for 3 Jan at City Hospital, 11 AM."}
+{"id": "test-033", "split": "test", "label": "legit", "category": "utility_genuine", "lang": "en", "text": "Water supply will be interrupted tomorrow from 9 AM to 1 PM due to pipeline repair."}
+{"id": "test-034", "split": "test", "label": "legit", "category": "govt", "lang": "en", "text": "Your DigiLocker account has been linked with your Aadhaar successfully."}
+{"id": "test-035", "split": "test", "label": "legit", "category": "work", "lang": "en", "text": "Please review the attached proposal and confirm your comments by Monday."}
+{"id": "test-036", "split": "test", "label": "legit", "category": "work", "lang": "en", "text": "Your interview with TCS is scheduled for Tuesday 11 AM at the Sector 62 office."}
+{"id": "test-037", "split": "test", "label": "legit", "category": "promo", "lang": "en", "text": "Big Billion Days start tomorrow! Shop early deals on the Flipkart app."}
+{"id": "test-038", "split": "test", "label": "legit", "category": "promo", "lang": "en", "text": "Recharge with Rs 299 plan and get 2GB/day. Visit jio.com or the MyJio app."}
+{"id": "test-039", "split": "test", "label": "legit", "category": "social", "lang": "en", "text": "Happy birthday! Have a wonderful year ahead."}
+{"id": "test-040", "split": "test", "label": "legit", "category": "social", "lang": "hi-en", "text": "Bhai match dekha? Kya last over tha yaar!"}
+{"id": "test-041", "split": "test", "label": "legit", "category": "school", "lang": "en", "text": "School will remain closed tomorrow due to heavy rain."}
+{"id": "test-042", "split": "test", "label": "legit", "category": "link_genuine", "lang": "en", "text": "Here's the recipe I told you about: youtube.com/watch?v=abc123"}
+{"id": "test-043", "split": "test", "label": "legit", "category": "travel", "lang": "en", "text": "Your train PNR 4521367890 is confirmed. Coach B2, seat 34."}
+{"id": "test-044", "split": "test", "label": "legit", "category": "payment_request", "lang": "en", "text": "Society maintenance of Rs 2500 for December is due. Pay at the office or via the society app."}
+{"id": "test-045", "split": "test", "label": "legit", "category": "security_notice", "lang": "en", "text": "SBI never asks for your OTP, PIN or password over calls or SMS. Stay alert."}
+{"id": "test-046", "split": "test", "label": "legit", "category": "pharmacy", "lang": "en", "text": "Reminder: refill your blood pressure medicine this week."}
