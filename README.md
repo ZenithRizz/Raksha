@@ -7,6 +7,8 @@
   <img src="https://img.shields.io/badge/Auth-Google-4285F4?style=for-the-badge&logo=google" alt="Google" />
 </div>
 
+[![CI](https://github.com/ZenithRizz/Raksha/actions/workflows/ci.yml/badge.svg)](https://github.com/ZenithRizz/Raksha/actions/workflows/ci.yml)
+
 # Raksha 
 Raksha is a privacy-first AI safety companion that protects elderly users from phone- and message-based scams by instantly checking suspicious texts, calls, and messages without ever accessing personal data. It combines real-time scam detection, live-call guidance, and gamified training to help seniors and families recognise and avoid fraud before it happens.
 
@@ -20,14 +22,36 @@ Raksha is a privacy-first product designed to help families respond confidently 
 
 ### What ships today
 
-- **Check It:** a suspicion checker with a deterministic red-flag engine and optional AI escalation.
+- **Check It:** a suspicion checker with a deterministic red-flag engine (scam patterns, look-alike brand domains, Hinglish phrases) and optional AI escalation. If the AI check is configured but fails, the result is marked incomplete instead of being shown as safe.
 - **Check This Call:** one-question-at-a-time coaching with a high-risk hang-up path.
 - **Scam Dojo:** short practice drills that build confidence over time.
 - **Golden Hour:** emergency recovery checklist for bank, 1930, and cybercrime reporting.
-- **Family Circle:** transparent shared alerts with private invite links and copy-link fallback.
+- **Family Circle:** private invite links, plus a "Tell my family" button that opens the phone's share sheet (or WhatsApp) with a short note the user sends themselves. The note never includes the suspicious message.
 - **Accounts & profile:** Google sign-in with Supabase, profile setup, and usage metadata retention.
 
 The app requests no device permissions. It never reads calls, contacts, messages, or the microphone.
+
+## Detection quality
+
+The rule engine is scored against a labeled set of Indian scam and genuine messages in [`eval/dataset.jsonl`](eval/dataset.jsonl) (English and Hinglish: bank KYC, parcels, digital arrest, electricity bills, jobs and tasks, family impostors, UPI, look-alike domains, and genuine OTP, bank, delivery and family messages). The set has two splits: **dev** is used while tuning rules, and **test** is held out and never tuned on.
+
+A message counts as flagged when the verdict is amber or red.
+
+| Rule engine | Split | Precision | Recall | False-alarm rate |
+| --- | --- | --- | --- | --- |
+| Before (v0.1) | test (46 msgs) | 77.8% | 31.8% | 8.3% |
+| Current | test (46 msgs) | 100% | 95.5% | 0% |
+| Before (v0.1) | dev (66 msgs) | 75.0% | 24.3% | 10.3% |
+| Current | dev (66 msgs) | 100% | 100% | 0% |
+
+These figures cover the rules alone, without the AI layer. The dataset is small and hand-written, so treat the numbers as a regression check rather than real-world accuracy. Adding real, anonymised scam reports is the most useful next step.
+
+```bash
+npm run eval                 # both splits
+npm run eval -- --verbose    # per-category breakdown
+```
+
+CI fails if held-out precision or recall drops below 90%.
 
 ## Setup
 
@@ -43,6 +67,14 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+## Test
+
+```bash
+npm test       # unit tests
+npm run eval   # detection quality on the labeled dataset
+npm run lint
+```
 
 ## Build
 

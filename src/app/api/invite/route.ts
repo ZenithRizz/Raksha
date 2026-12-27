@@ -141,7 +141,9 @@ export async function POST(request: NextRequest) {
     token: inviteToken,
   });
   if (insertError) {
-    return NextResponse.json({ error: insertError.message }, { status: 500 });
+    // Keep database details out of the browser; log them server-side instead.
+    console.error("[invite] insert failed:", insertError.code, insertError.message);
+    return NextResponse.json({ error: "We could not create that invite. Please try again." }, { status: 500 });
   }
 
   const link = `${inviteOrigin(request)}/?invite=${inviteToken}`;

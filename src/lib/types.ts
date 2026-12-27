@@ -8,6 +8,8 @@ export type Analysis = {
   flags: string[];
   actions: string[];
   source: "rules" | "ai";
+  /** True when the full (AI) check was expected but did not complete. */
+  partial?: boolean;
 };
 
 export type InputType = "text" | "screenshot" | "link";

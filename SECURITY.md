@@ -7,7 +7,7 @@ Raksha is designed as a zero-permission scam coach. The current demo is client-f
 - Analysis happens only after an explicit user action.
 - The suspicious content a user submits is never stored. Only outcome metadata (event type, input type, severity, score) is written, and only with the user's opt-in consent.
 - Stored usage metadata is deleted automatically after 24 hours by a scheduled database job (`pg_cron`), and users can delete it immediately from their profile.
-- Family alerts contain event type, timestamp, and a short verdict summary. They never contain raw messages, screenshots, or recordings.
+- "Tell my family" opens the device share sheet (or WhatsApp) with a short, fixed note that the user sends themselves. Raksha does not send alerts on the user's behalf, and the note never contains raw messages, links, screenshots, or recordings.
 - A family invite stores only the contact the user typed (email or phone), an optional relationship label, and a random token, all under row-level security scoped to the inviting user.
 - The invite link is created and delivered by the server-side `/api/invite` route (signed-in users only, rate-limited). When email/SMS delivery is configured, the recipient's contact and the one-time link are shared with the delivery channel (Brevo for email; a self-hosted or hosted open-source Android SMS gateway for SMS) solely to deliver the invite; if nothing is configured, no message is sent and the user copies the link manually.
 - No advertising SDKs or third-party analytics are included.
@@ -19,6 +19,7 @@ Raksha is designed as a zero-permission scam coach. The current demo is client-f
 - When Supabase is configured, `/api/analyze` requires a valid Supabase access token.
 - `/api/analyze` is rate-limited per IP (best-effort, per instance).
 - The LLM layer can only raise the severity produced by the deterministic rule engine; it can never lower it. Submitted content is passed to the model strictly as data to classify.
+- If the LLM layer is configured but fails (timeout, error, or unparseable output), a rules-only "green" result is downgraded to amber and marked incomplete, so an outage can never make a message look safe. Only the failure reason is logged, never the submitted content.
 - Response headers set a strict Content-Security-Policy, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and a `Permissions-Policy` that denies camera, microphone, and geolocation.
 - Row-level security restricts every `profiles` and `usage_events` row to its owner.
 

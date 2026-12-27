@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { Analysis } from "@/lib/types";
-import { analyseRules, mergeAnalysis, parseAiAnalysis } from "@/lib/scan";
+import { analyseRules, markIncomplete, mergeAnalysis, parseAiAnalysis } from "@/lib/scan";
 
 export const runtime = "nodejs";
 
@@ -12,15 +12,18 @@ const AI_TIMEOUT_MS = 12_000;
 // Optional AI layer (OpenRouter) — can only escalate, never downgrade
 // ---------------------------------------------------------------------------
 
-async function analyseWithOpenRouter(
-  text: string,
-  inputType: string,
-  hasImage: boolean,
-): Promise<Omit<Analysis, "source"> | null> {
+// "skipped": no AI is configured, or there is nothing it can read.
+// "failed": it was configured and should have run, but did not answer usefully.
+type AiOutcome =
+  | { status: "ok"; result: Omit<Analysis, "source"> }
+  | { status: "skipped" }
+  | { status: "failed"; reason: string };
+
+async function analyseWithOpenRouter(text: string, inputType: string, hasImage: boolean): Promise<AiOutcome> {
   const key = process.env.OPENROUTER_API_KEY;
   // The configured free model is text-only; screenshots stay local until a
   // vision-capable model is intentionally configured.
-  if (!key || hasImage || !text) return null;
+  if (!key || hasImage || !text) return { status: "skipped" };
 
   const prompt = [
     `You are grading a ${inputType} for phishing / scam risk for an Indian consumer audience.`,
@@ -49,11 +52,13 @@ async function analyseWithOpenRouter(
         ],
       }),
     });
-    if (!response.ok) return null;
+    if (!response.ok) return { status: "failed", reason: `http_${response.status}` };
     const result = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
-    return parseAiAnalysis(result.choices?.[0]?.message?.content ?? "");
-  } catch {
-    return null;
+    const parsed = parseAiAnalysis(result.choices?.[0]?.message?.content ?? "");
+    return parsed ? { status: "ok", result: parsed } : { status: "failed", reason: "unparseable" };
+  } catch (error) {
+    const reason = error instanceof Error && error.name === "AbortError" ? "timeout" : "network";
+    return { status: "failed", reason };
   } finally {
     clearTimeout(timer);
   }
@@ -143,5 +148,11 @@ export async function POST(request: NextRequest) {
 
   const rules = analyseRules(text, inputType);
   const ai = await analyseWithOpenRouter(text, inputType, hasImage);
-  return NextResponse.json(mergeAnalysis(rules, ai));
+  if (ai.status === "ok") return NextResponse.json(mergeAnalysis(rules, ai.result));
+  if (ai.status === "failed") {
+    // Log the reason only, never the submitted content.
+    console.warn(`[analyze] AI check failed (${ai.reason}); returning incomplete rules-only result`);
+    return NextResponse.json(markIncomplete(rules));
+  }
+  return NextResponse.json(rules);
 }
