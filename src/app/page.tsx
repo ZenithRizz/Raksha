@@ -7,6 +7,7 @@ import type { Analysis, InputType } from "@/lib/types";
 import { detectContact, type ParsedContact } from "@/lib/contact";
 import { useAuthProfile } from "@/lib/useAuthProfile";
 import { DOJO_LEVELS } from "@/lib/dojo";
+import { buildAlertText, shareNotice, shareWithFamily, type AlertContext } from "@/lib/share";
 
 type View = "home" | "check" | "call" | "dojo" | "recover" | "family";
 
@@ -84,10 +85,17 @@ export default function Home() {
     }
   };
 
-  const notifyFamily = (msg: string) => {
-    void recordUsage("family_alert", { context: msg.slice(0, 40) });
+  const showNotice = (msg: string) => {
+    if (!msg) return;
     setNotice(msg);
     window.setTimeout(() => setNotice(""), 6000);
+  };
+
+  // The person sends the note themselves; we never claim someone was notified.
+  const alertFamily = async (context: AlertContext) => {
+    const outcome = await shareWithFamily(buildAlertText(context));
+    if (outcome !== "cancelled") void recordUsage("family_alert", { context: context.kind, outcome });
+    showNotice(shareNotice(outcome));
   };
 
   const goHome = () => setView("home");
@@ -248,14 +256,14 @@ export default function Home() {
                 </div>
               </>
             ) : (
-              <Verdict analysis={analysis} onBack={() => setAnalysis(null)} onRecover={() => setView("recover")} onAlert={() => notifyFamily("Arjun has been notified. No message content was shared.")} />
+              <Verdict analysis={analysis} onBack={() => setAnalysis(null)} onRecover={() => setView("recover")} onAlert={() => void alertFamily({ kind: "verdict", severity: analysis.severity })} />
             )}
           </section>
         )}
-        {view === "call" && <CallCoach step={callStep} onAnswer={answerCall} onBack={goHome} onRecover={() => setView("recover")} onAlert={() => notifyFamily("Arjun has been alerted.")} />}
+        {view === "call" && <CallCoach step={callStep} onAnswer={answerCall} onBack={goHome} onRecover={() => setView("recover")} onAlert={() => void alertFamily({ kind: "call" })} />}
         {view === "dojo" && <Dojo onBack={goHome} />}
-        {view === "recover" && <Recovery done={checkedRecovery} setDone={setCheckedRecovery} onBack={goHome} onAlert={() => notifyFamily("Arjun has been notified that you need help.")} />}
-        {view === "family" && <Family onBack={goHome} onInvited={(contact) => notifyFamily(`Invite created for ${contact}.`)} />}
+        {view === "recover" && <Recovery done={checkedRecovery} setDone={setCheckedRecovery} onBack={goHome} onAlert={() => void alertFamily({ kind: "recover" })} />}
+        {view === "family" && <Family onBack={goHome} onInvited={(contact) => showNotice(`Invite created for ${contact}.`)} />}
       </div>
 
       <nav className="bottom-nav" aria-label="Main navigation">
@@ -417,9 +425,8 @@ function HomeView({ setView, name }: { setView: (view: View) => void; name: stri
       </div>
       <div className="section-heading"><span>YOUR SAFETY CIRCLE</span><button type="button" onClick={() => setView("family")}>See family →</button></div>
       <button type="button" className="family-strip family-strip-button" onClick={() => setView("family")} aria-label="Open your safety circle">
-        <div className="family-avatars"><span className="avatar arjun" aria-hidden="true">A</span><span className="avatar me" aria-hidden="true">S</span><span className="add" aria-hidden="true">+</span></div>
-        <span><strong>Arjun is connected</strong><small>He sees only alerts you choose to share.</small></span>
-        <span className="connected">● Connected</span>
+        <div className="family-avatars"><span className="avatar me" aria-hidden="true">{(name.trim()[0] ?? "Y").toUpperCase()}</span><span className="add" aria-hidden="true">+</span></div>
+        <span><strong>Add someone you trust</strong><small>Invite family so you can reach them quickly when something feels wrong.</small></span>
       </button>
     </section>
   );
@@ -442,7 +449,7 @@ function Verdict({
       <div className="verdict-head">
         <button className="back-link" onClick={onBack}>← Check another</button>
         <span className="quick-badge">
-          {analysis.source === "ai" ? "AI CHECK" : "PATTERN CHECK"}
+          {analysis.partial ? "INCOMPLETE CHECK" : analysis.source === "ai" ? "AI CHECK" : "PATTERN CHECK"}
           {analysis.severity !== "green" && ` · ${analysis.confidence}% confidence`}
         </span>
       </div>
@@ -461,7 +468,7 @@ function Verdict({
         {analysis.actions.map((action, i) => <p key={action}><b aria-hidden="true">{i + 1}</b>{action}</p>)}
       </div>
       <div className="verdict-actions">
-        <button className="outline-action" onClick={onAlert}>Alert Arjun</button>
+        <button className="outline-action" onClick={onAlert}>Tell someone I trust</button>
       </div>
       {analysis.severity !== "green" && <button className="recover-link" onClick={onRecover}>Did this already happen? Start recovery →</button>}
     </div>
@@ -489,7 +496,7 @@ function CallCoach({
         <div className="eyebrow">THIS MATCHES A SCAM PATTERN</div>
         <h1>Hang up <em>now.</em></h1>
         <p className="lede">You are not in trouble. Real police, banks, and courts never ask for money or OTPs on a call.</p>
-        <button className="primary-action full" onClick={onAlert}>Alert Arjun <span aria-hidden="true">→</span></button>
+        <button className="primary-action full" onClick={onAlert}>Tell my family <span aria-hidden="true">→</span></button>
         <button className="outline-action full" onClick={onRecover}>I already sent money</button>
         <a className="help-link" href="tel:1930">Call 1930 · National Cyber Crime Helpline</a>
       </section>
@@ -662,7 +669,7 @@ function Recovery({
           </div>
         ))}
       </div>
-      <button className="family-alert" onClick={onAlert}>◎ Alert my family</button>
+      <button className="family-alert" onClick={onAlert}>◎ Tell my family</button>
       <small className="offline-note">⌁ Once the app has loaded, these steps and phone numbers work offline.</small>
     </section>
   );
@@ -746,18 +753,13 @@ function Family({ onBack, onInvited }: { onBack: () => void; onInvited: (contact
       <button className="back-link" onClick={onBack}>← Back to home</button>
       <div className="eyebrow">FAMILY CIRCLE <span>• transparent by default</span></div>
       <h1>You don&apos;t have to<br /><em>face it alone.</em></h1>
-      <div className="family-profile">
-        <span className="avatar arjun" aria-hidden="true">A</span>
-        <div><strong>Arjun</strong><small>Your son · Guardian</small></div>
-        <span className="connected">● Connected</span>
-      </div>
       <div className="sees-card">
-        <h3>What Arjun sees</h3>
-        <p>Only the safety events you choose to share. Never your messages, photos, or browsing.</p>
+        <h3>What your family sees</h3>
+        <p>Only what you choose to send. When you tap &ldquo;Tell my family&rdquo;, you pick who gets a short note, like the one below. Raksha never sends your messages, photos, or browsing.</p>
         <div className="event-example">
           <span aria-hidden="true">!</span>
-          <div><strong>RED verdict</strong><small>Today · SBI KYC message</small></div>
-          <b>Shared</b>
+          <div><strong>Example note</strong><small>&ldquo;A message I got looks like a scam. Can you call me?&rdquo;</small></div>
+          <b>You send it</b>
         </div>
       </div>
 
