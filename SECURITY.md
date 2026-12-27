@@ -18,6 +18,7 @@ Raksha is designed as a zero-permission scam coach. The current demo is client-f
 - `/api/analyze` runs server-side only; the OpenRouter key is never exposed to the browser.
 - When Supabase is configured, `/api/analyze` requires a valid Supabase access token.
 - `/api/analyze` is rate-limited per IP (best-effort, per instance).
+- Deepfake Lab videos are not loaded until the user taps play. They come from `youtube-nocookie.com`, the only third-party frame the CSP allows (`frame-src`). That one iframe sends a referrer, because YouTube embeds refuse to play without one; the rest of the app keeps `Referrer-Policy: no-referrer`.
 - The LLM layer can only raise the severity produced by the deterministic rule engine; it can never lower it. Submitted content is passed to the model strictly as data to classify.
 - If the LLM layer is configured but fails (timeout, error, or unparseable output), a rules-only "green" result is downgraded to amber and marked incomplete, so an outage can never make a message look safe. Only the failure reason is logged, never the submitted content.
 - Response headers set a strict Content-Security-Policy, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and a `Permissions-Policy` that denies camera, microphone, and geolocation.

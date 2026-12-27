@@ -24,7 +24,7 @@ Raksha is a privacy-first product designed to help families respond confidently 
 
 - **Check It:** a suspicion checker with a deterministic red-flag engine (scam patterns, look-alike brand domains, Hinglish phrases) and optional AI escalation. If the AI check is configured but fails, the result is marked incomplete instead of being shown as safe.
 - **Check This Call:** one-question-at-a-time coaching with a high-risk hang-up path.
-- **Scam Dojo:** short practice drills that build confidence over time.
+- **Scam Dojo:** practice drills for scam texts and phishing emails, plus a **Deepfake Lab** of seven real, documented cases: the Jordan Peele / Obama PSA, the Morgan Freeman and MIT Nixon deepfakes, the fake Sachin Tendulkar and Narayana Murthy ads, AI voice-clone calls, and the Arup video-call fraud. Each case has a question, a short lesson and a link to its source. Clips load from YouTube's privacy-enhanced domain only when the user taps play.
 - **Golden Hour:** emergency recovery checklist for bank, 1930, and cybercrime reporting.
 - **Family Circle:** private invite links, plus a "Tell my family" button that opens the phone's share sheet (or WhatsApp) with a short note the user sends themselves. The note never includes the suspicious message.
 - **Accounts & profile:** Google sign-in with Supabase, profile setup, and usage metadata retention.
