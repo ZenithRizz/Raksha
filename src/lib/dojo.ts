@@ -1,5 +1,11 @@
 export type DojoQuestion = { content: string; scam: boolean; lesson: string };
-export type DojoLevel = { title: string; kind: string; questions: DojoQuestion[] };
+export type DojoLevel = {
+  title: string;
+  kind: string;
+  questions: DojoQuestion[];
+  /** Levels with their own interactive format instead of scam/safe questions. */
+  lab?: "deepfake";
+};
 
 export const DOJO_LEVELS: DojoLevel[] = [
   {
@@ -51,27 +57,10 @@ export const DOJO_LEVELS: DojoLevel[] = [
     ],
   },
   {
+    // Real, documented deepfakes. Content lives in deepfakes.ts.
     title: "Can you spot AI deception?",
-    kind: "LEVEL 3 · DEEPFAKES",
-    questions: [
-      {
-        content: "A video call from your son is choppy. He says he is stranded, asks you to keep it secret, and needs money within 10 minutes.",
-        scam: true,
-        lesson:
-          "Why it is risky: a face and voice can now be copied by AI. What to notice: poor lip matching, odd blinking, a frozen background, urgency, secrecy, and refusing a normal callback. Any one clue may be harmless; several together are a warning. Hang up, then call your son on the number already saved in your phone. Never use a number the caller gives you.",
-      },
-      {
-        content: "A bank’s official app shows a notice: ‘We will never ask for your OTP over a call.’",
-        scam: false,
-        lesson:
-          "Why this looks safer: it appears inside the official bank app you opened yourself and does not ask you to do anything. What to remember: banks do not need your OTP over a call. If a caller later asks for one, end the call and check inside this same official app.",
-      },
-      {
-        content: "A voice note from a relative asks for an urgent transfer. The voice sounds right, but the wording is unusual and they refuse a callback.",
-        scam: true,
-        lesson:
-          "Why it is risky: AI can copy a short sample of someone’s voice. What to notice: unusual words, a money request, urgency, and avoiding a live callback. Do not argue or send money. Call the relative on their known number, or ask a family-only question that an impostor cannot easily answer.",
-      },
-    ],
+    kind: "LEVEL 3 · DEEPFAKE LAB",
+    questions: [],
+    lab: "deepfake",
   },
 ];

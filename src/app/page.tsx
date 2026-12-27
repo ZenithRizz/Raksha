@@ -7,6 +7,7 @@ import type { Analysis, InputType } from "@/lib/types";
 import { detectContact, type ParsedContact } from "@/lib/contact";
 import { useAuthProfile } from "@/lib/useAuthProfile";
 import { DOJO_LEVELS } from "@/lib/dojo";
+import { DeepfakeLab } from "./DeepfakeLab";
 import { buildAlertText, shareNotice, shareWithFamily, type AlertContext } from "@/lib/share";
 
 type View = "home" | "check" | "call" | "dojo" | "recover" | "family";
@@ -539,22 +540,24 @@ function Dojo({ onBack }: { onBack: () => void }) {
   const [question, setQuestion] = useState(0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [completed, setCompleted] = useState<number[]>([]);
-  const [playingDemo, setPlayingDemo] = useState(false);
   const active = levels[level];
   const current = active.questions[question];
   const unlocked = completed.includes(level - 1) || level === 0;
   const choose = (guess: boolean) => {
     if (answer === null) setAnswer(guess);
   };
+  const completeLevel = () => {
+    setCompleted((items) => (items.includes(level) ? items : [...items, level]));
+    setAnswer(null);
+    setQuestion(0);
+    if (level < levels.length - 1) setLevel(level + 1);
+  };
   const next = () => {
     if (question < active.questions.length - 1) {
       setQuestion(question + 1);
       setAnswer(null);
     } else {
-      setCompleted((items) => (items.includes(level) ? items : [...items, level]));
-      setAnswer(null);
-      setQuestion(0);
-      if (level < levels.length - 1) setLevel(level + 1);
+      completeLevel();
     }
   };
   return (
@@ -577,7 +580,7 @@ function Dojo({ onBack }: { onBack: () => void }) {
           <button
             key={item.title}
             disabled={index > 0 && !completed.includes(index - 1)}
-            onClick={() => { setLevel(index); setQuestion(0); setAnswer(null); setPlayingDemo(false); }}
+            onClick={() => { setLevel(index); setQuestion(0); setAnswer(null); }}
             className={level === index ? "current" : completed.includes(index) ? "complete" : ""}
           >
             <b aria-hidden="true">{completed.includes(index) ? "✓" : index + 1}</b>
@@ -585,18 +588,19 @@ function Dojo({ onBack }: { onBack: () => void }) {
           </button>
         ))}
       </div>
-      {unlocked && (
+      {unlocked && active.lab === "deepfake" && (
+        <div className="game-card">
+          <DeepfakeLab
+            key={level}
+            onComplete={completeLevel}
+            finishLabel={level === levels.length - 1 ? "Finish Dojo" : "Unlock next level"}
+          />
+        </div>
+      )}
+      {unlocked && !active.lab && current && (
         <div className="game-card">
           <div className="game-meta"><span>{active.kind}</span><b>QUESTION {question + 1} / {active.questions.length}</b></div>
           <h2>{active.title}</h2>
-          {level === 2 && (
-            <div className={`deepfake-demo ${playingDemo ? "is-playing" : ""}`}>
-              <span className="deepfake-label">TRAINING SIMULATION · AI-ALTERED VIDEO CLUES</span>
-              <div className="deepfake-face" aria-hidden="true"><i /><i /><b /></div>
-              <p>{playingDemo ? "Playing: watch the mouth, eyes, and face edge." : "Paused: press play and look for the clues."}</p>
-              <button onClick={() => setPlayingDemo(!playingDemo)}>{playingDemo ? "❚❚ Pause simulation" : "▶ Play simulation"}</button>
-            </div>
-          )}
           <div className="scenario-message">{current.content}</div>
           {answer === null ? (
             <div className="guess-actions">

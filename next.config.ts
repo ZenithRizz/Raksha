@@ -18,6 +18,8 @@ const csp = [
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
   `connect-src 'self' ${supabaseOrigin} https://*.supabase.co wss://*.supabase.co`.trim(),
+  // Dojo deepfake clips: YouTube privacy-enhanced embeds, loaded only on tap.
+  "frame-src https://www.youtube-nocookie.com",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
